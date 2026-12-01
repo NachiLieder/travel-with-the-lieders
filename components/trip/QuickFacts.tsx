@@ -23,17 +23,21 @@ export function QuickFacts({ trip }: { trip: Trip }) {
         <Fact
           Icon={Calendar}
           label="תקופה"
-          value={`${trip.season ? SEASON_HE[trip.season] + " " : ""}${trip.year}`}
+          value={
+            [trip.season ? SEASON_HE[trip.season] : "", trip.year ?? ""]
+              .filter(Boolean)
+              .join(" ") || "בקרוב"
+          }
         />
         <Fact
           Icon={Clock}
           label="משך"
-          value={`${trip.durationDays} ימים`}
+          value={trip.durationDays ? `${trip.durationDays} ימים` : "בקרוב"}
         />
         <Fact
           Icon={Users}
           label="גילאי הילדים"
-          value={trip.kidsAges.join(", ")}
+          value={trip.kidsAges?.length ? trip.kidsAges.join(", ") : "בקרוב"}
         />
         <Fact
           Icon={Plane}

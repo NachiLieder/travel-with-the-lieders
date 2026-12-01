@@ -36,7 +36,7 @@ const CONTENT_TRIPS = path.join(ROOT, "content", "trips");
 const TRIP_MAP: Record<string, string> = {
   "czech-north-2025":
     "https://i66demri.wixsite.com/travel-with-the-lied/post/צפוןן-צ-יכיה-אוקטובר-2025",
-  "portugal-madeira-2025":
+  "portugal-madeira-2019":
     "https://i66demri.wixsite.com/travel-with-the-lied/post/דרום-פורטוגל-והאי-מדירה",
   "italy-lakes-2022":
     "https://i66demri.wixsite.com/travel-with-the-lied/post/טיול-בלתי-נשכח-לתאילנד",

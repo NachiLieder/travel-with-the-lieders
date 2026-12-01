@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         destination: "/trips/italy-lakes-2022",
         permanent: true,
       },
+      {
+        source: "/trips/portugal-madeira-2025",
+        destination: "/trips/portugal-madeira-2019",
+        permanent: true,
+      },
       // Newsletter removed for now.
       { source: "/newsletter", destination: "/", permanent: false },
     ];

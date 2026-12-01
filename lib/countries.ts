@@ -104,6 +104,28 @@ export const COUNTRIES: Country[] = [
     lng: -70.2,
     themeColor: "#b8803a",
   },
+  {
+    iso2: "US",
+    isoNum: "840",
+    heName: "ארצות הברית",
+    enName: "United States",
+    slug: "usa",
+    continent: "North America",
+    lat: 39.8,
+    lng: -98.6,
+    themeColor: "#3d5f8a",
+  },
+  {
+    iso2: "TH",
+    isoNum: "764",
+    heName: "תאילנד",
+    enName: "Thailand",
+    slug: "thailand",
+    continent: "Asia",
+    lat: 15.0,
+    lng: 101.0,
+    themeColor: "#2f8a7a",
+  },
 ];
 
 const byIso2 = new Map(COUNTRIES.map((c) => [c.iso2, c]));
