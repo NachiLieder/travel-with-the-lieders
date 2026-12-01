@@ -308,7 +308,7 @@ export function PhotoBreak({
   // Image is eager-loaded so there's no lazy-load placeholder gap.
   return (
     <section
-      className="relative my-8 sm:my-12 left-1/2 right-1/2 -translate-x-1/2 w-screen max-w-none"
+      className="relative my-8 sm:my-12 left-1/2 -translate-x-1/2 w-screen max-w-none"
       dir="ltr"
     >
       <button

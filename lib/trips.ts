@@ -36,9 +36,10 @@ export type TripFrontmatter = {
   country: string;      // ISO 3166-1 alpha-2
   region?: string;
   season?: "spring" | "summer" | "autumn" | "winter";
-  year: number;
-  durationDays: number;
-  kidsAges: number[];
+  // Optional so placeholder trips (details not written yet) can still be listed
+  year?: number;
+  durationDays?: number;
+  kidsAges?: number[];
   transport: string[];
   heroImage?: string;
   coverImage?: string;

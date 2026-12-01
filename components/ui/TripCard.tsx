@@ -60,8 +60,23 @@ export function TripCard({
         <p className="text-[11px] tracking-[0.1em] text-ink-muted leading-5">
           <span className="block">{country?.heName ?? trip.country}</span>
           <span className="block">
-            <bdi>{trip.year}</bdi> · {trip.durationDays} ימים · גילאי{" "}
-            <bdi>{trip.kidsAges.join(", ")}</bdi>
+            {trip.year || trip.durationDays || trip.kidsAges?.length ? (
+              <>
+                {trip.year ? <bdi>{trip.year}</bdi> : null}
+                {trip.year && trip.durationDays ? " · " : null}
+                {trip.durationDays ? `${trip.durationDays} ימים` : null}
+                {(trip.year || trip.durationDays) && trip.kidsAges?.length
+                  ? " · "
+                  : null}
+                {trip.kidsAges?.length ? (
+                  <>
+                    גילאי <bdi>{trip.kidsAges.join(", ")}</bdi>
+                  </>
+                ) : null}
+              </>
+            ) : (
+              "פרטים בקרוב"
+            )}
           </span>
         </p>
         <h3 className="mt-2 pb-3 font-display font-light text-lg leading-relaxed tracking-[0.02em] text-ink-soft text-balance line-clamp-2 border-b border-white">
