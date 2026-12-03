@@ -1,7 +1,15 @@
 import Link from "next/link";
-import { InstagramIcon } from "@/components/ui/BrandIcons";
+import { Mail } from "lucide-react";
+import { FacebookIcon, InstagramIcon } from "@/components/ui/BrandIcons";
 import { getCountriesByRegion } from "@/lib/countries";
-import { INSTAGRAM_URL } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  FACEBOOK_IRIT_URL,
+  FACEBOOK_NACHI_URL,
+  INSTAGRAM_URL,
+  NEXT_TRIP_LABEL,
+  NEXT_TRIP_URL,
+} from "@/lib/site";
 
 /**
  * Footer: opaque cream band (it sits over the photo backdrop on inner pages,
@@ -64,17 +72,36 @@ export function SiteFooter() {
 
           <div>
             <h3 className={col}>עקבו אחרינו</h3>
-            <div className="flex items-center gap-4 text-ink-muted">
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="hover:text-accent hover:scale-110 transition"
-              >
-                <InstagramIcon className="w-5 h-5" />
-              </a>
-            </div>
+            <ul>
+              <li>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`${link} flex items-center gap-2`}>
+                  <InstagramIcon className="w-4 h-4" /> אינסטגרם
+                </a>
+              </li>
+              <li>
+                <a href={FACEBOOK_IRIT_URL} target="_blank" rel="noopener noreferrer" className={`${link} flex items-center gap-2`}>
+                  <FacebookIcon className="w-4 h-4" /> אירית בפייסבוק
+                </a>
+              </li>
+              <li>
+                <a href={FACEBOOK_NACHI_URL} target="_blank" rel="noopener noreferrer" className={`${link} flex items-center gap-2`}>
+                  <FacebookIcon className="w-4 h-4" /> נחי בפייסבוק
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} className={`${link} flex items-center gap-2`}>
+                  <Mail className="w-4 h-4" aria-hidden /> <bdi dir="ltr">{CONTACT_EMAIL}</bdi>
+                </a>
+              </li>
+            </ul>
+            <a
+              href={NEXT_TRIP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-[13px] text-accent hover:underline underline-offset-4"
+            >
+              {NEXT_TRIP_LABEL} ←
+            </a>
           </div>
         </div>
 

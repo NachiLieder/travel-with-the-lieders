@@ -10,6 +10,8 @@ import {
   getTripGallery,
 } from "@/lib/trips";
 import { getCountryByIso2 } from "@/lib/countries";
+import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { TripHero } from "@/components/trip/TripHero";
 import { QuickFacts } from "@/components/trip/QuickFacts";
 import { ShareRow } from "@/components/trip/ShareRow";
@@ -89,8 +91,27 @@ export default async function TripPage({
     Reveal,
   };
 
+  const image = trip.coverImage ?? trip.heroImage;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: trip.title,
+    description: trip.metaDescription ?? trip.excerpt,
+    inLanguage: "he",
+    url: `${SITE_URL}/trips/${trip.slug}`,
+    mainEntityOfPage: `${SITE_URL}/trips/${trip.slug}`,
+    ...(image ? { image: `${SITE_URL}${image}` } : {}),
+    datePublished: trip.publishedAt,
+    dateModified: trip.updatedAt ?? trip.publishedAt,
+    keywords: trip.tags?.join(", "),
+    ...(country ? { contentLocation: { "@type": "Country", name: country.enName } } : {}),
+    author: { "@id": `${SITE_URL}/#org` },
+    publisher: { "@id": `${SITE_URL}/#org` },
+  };
+
   return (
     <TripPhotosProvider gallery={gallery}>
+      <JsonLd data={articleJsonLd} />
       <article className="overflow-x-clip">
         <TripHero trip={trip} />
         <QuickFacts trip={trip} />
