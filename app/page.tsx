@@ -11,6 +11,12 @@ import { getAllTrips } from "@/lib/trips";
 import { COUNTRIES } from "@/lib/countries";
 import { getTripTypes } from "@/lib/trip-types";
 
+// Tells Google which address is the real one (resolved against metadataBase),
+// so the vercel.app copy isn't indexed separately.
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 /**
  * Home page, built on The Blonde Abroad's section order
  * (see .claude/skills/travel-blog-inspiration, section 0):

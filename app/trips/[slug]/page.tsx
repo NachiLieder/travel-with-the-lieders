@@ -40,6 +40,7 @@ export async function generateMetadata({
   return {
     title: trip.seoTitle ?? trip.title,
     description: trip.metaDescription ?? trip.excerpt,
+    alternates: { canonical: `/trips/${trip.slug}` },
     openGraph: {
       title: trip.title,
       description: trip.excerpt,

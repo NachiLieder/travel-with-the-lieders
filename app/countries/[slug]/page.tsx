@@ -20,6 +20,7 @@ export async function generateMetadata({
   return {
     title: `טיולים משפחתיים ב${country.heName}`,
     description: `כל הטיולים, המסלולים והטיפים שלנו לטיולים משפחתיים ב${country.heName}.`,
+    alternates: { canonical: `/countries/${country.slug}` },
   };
 }
 

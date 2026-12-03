@@ -6,6 +6,8 @@ import { TRIP_TYPE_LABELS, isTripType } from "@/lib/trip-types";
 export const metadata = {
   title: "כל הטיולים",
   description: "כל הטיולים המשפחתיים שלנו, ממוינים מהחדש לישן.",
+  // Filtered views (?type=...) point back to the main list.
+  alternates: { canonical: "/trips" },
 };
 
 export default async function TripsIndex({

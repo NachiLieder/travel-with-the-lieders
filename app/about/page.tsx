@@ -1,6 +1,7 @@
 export const metadata = {
   title: "עלינו",
   description: "אנחנו משפחת לידר. מי אנחנו ולמה אנחנו כותבים את הבלוג הזה.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
