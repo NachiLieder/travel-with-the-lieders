@@ -9,7 +9,33 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteBackdrop } from "@/components/layout/SiteBackdrop";
-import { SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_URL, SOCIAL_PROFILES } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+// Who runs the site, for Google's knowledge panel and to link our profiles.
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org`,
+      name: "Travel With The Lieders",
+      alternateName: "משפחת לידר",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      email: CONTACT_EMAIL,
+      sameAs: SOCIAL_PROFILES,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Travel With The Lieders",
+      url: SITE_URL,
+      inLanguage: "he",
+      publisher: { "@id": `${SITE_URL}/#org` },
+    },
+  ],
+};
 import { Analytics } from "@vercel/analytics/next";
 
 const heebo = Heebo({
@@ -74,6 +100,7 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <JsonLd data={siteJsonLd} />
         <Analytics />
       </body>
     </html>

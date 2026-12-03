@@ -14,6 +14,20 @@ export const SITE_URL =
     : "http://localhost:3000");
 
 export const INSTAGRAM_URL = "https://www.instagram.com/iritlieder";
+export const FACEBOOK_IRIT_URL = "https://www.facebook.com/irit.demri";
+export const FACEBOOK_NACHI_URL = "https://www.facebook.com/lieder4/";
+export const CONTACT_EMAIL = "i66demri@gmail.com";
+
+/** Our trip-planning app for the next trip (hosted separately on Netlify). */
+export const NEXT_TRIP_URL = "https://lieder-trips.netlify.app/";
+export const NEXT_TRIP_LABEL = "הטיול הבא: תאילנד ווייטנאם";
+
+/** Profiles that belong to us — used for links and for Google's `sameAs`. */
+export const SOCIAL_PROFILES = [
+  INSTAGRAM_URL,
+  FACEBOOK_IRIT_URL,
+  FACEBOOK_NACHI_URL,
+];
 
 /** Shown when a page has no photo of its own (home page hero). */
 export const DEFAULT_SHARE_IMAGE =
