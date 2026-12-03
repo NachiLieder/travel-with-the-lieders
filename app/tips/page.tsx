@@ -1,6 +1,7 @@
 export const metadata = {
   title: "טיפים לטיולים עם ילדים",
   description: "טיפים פרקטיים מהשטח לתכנון, אריזה, תקציב, וטיולים עם ילדים.",
+  alternates: { canonical: "/tips" },
 };
 
 export default function TipsIndex() {

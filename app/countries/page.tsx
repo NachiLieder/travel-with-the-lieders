@@ -5,6 +5,7 @@ import { getTripsByCountry } from "@/lib/trips";
 export const metadata = {
   title: "מדינות שביקרנו בהן",
   description: "כל המדינות שטיילנו בהן עם הילדים — סיפורים, מסלולים וטיפים.",
+  alternates: { canonical: "/countries" },
 };
 
 export default function CountriesIndex() {
